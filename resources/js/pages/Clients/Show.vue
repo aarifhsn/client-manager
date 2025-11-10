@@ -47,12 +47,12 @@ const formatDate = (dateString) => {
 <template>
     <Head :title="client.name" />
     <AppLayout>
-        <div class="min-h-screen bg-teal-50 p-6">
+        <div class="min-h-screen bg-teal-50 p-6 dark:bg-gray-900">
             <!-- Header -->
             <div class="mb-6 flex items-center justify-between">
                 <button
                     @click="router.get('/clients')"
-                    class="flex items-center gap-2 text-teal-600 transition-colors hover:text-teal-900"
+                    class="flex items-center gap-2 text-teal-600 transition-colors hover:text-teal-900 dark:text-teal-400 dark:hover:text-teal-300"
                 >
                     <svg
                         class="h-5 w-5"
@@ -113,16 +113,18 @@ const formatDate = (dateString) => {
 
             <!-- Client Card -->
             <div class="mx-auto max-w-4xl">
-                <div class="overflow-hidden rounded-lg bg-white shadow-sm">
+                <div
+                    class="overflow-hidden rounded-lg bg-white shadow-sm dark:bg-gray-800"
+                >
                     <!-- Header Section -->
                     <div
-                        class="border-b border-teal-200 bg-gradient-to-r from-teal-50 to-teal-100 p-6"
+                        class="border-b border-teal-200 bg-gradient-to-r from-teal-50 to-teal-100 p-6 dark:border-gray-700 dark:from-gray-700 dark:to-gray-800"
                     >
                         <div class="flex items-start justify-between">
                             <div class="flex-1">
                                 <div class="mb-3 flex items-center gap-3">
                                     <h1
-                                        class="text-3xl font-bold text-teal-900"
+                                        class="text-3xl font-bold text-teal-900 dark:text-gray-100"
                                     >
                                         {{ client.name }}
                                     </h1>
@@ -145,7 +147,7 @@ const formatDate = (dateString) => {
                                     </span>
                                     <span
                                         v-if="client.connected"
-                                        class="inline-flex items-center gap-1.5 rounded-full border border-green-200 bg-green-50 px-3 py-1 text-xs font-semibold text-green-700"
+                                        class="inline-flex items-center gap-1.5 rounded-full border border-green-200 bg-green-50 px-3 py-1 text-xs font-semibold text-green-700 dark:border-green-700 dark:bg-green-900 dark:text-green-300"
                                     >
                                         <span
                                             class="h-2 w-2 rounded-full bg-green-500"
@@ -154,7 +156,7 @@ const formatDate = (dateString) => {
                                     </span>
                                     <span
                                         v-else
-                                        class="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-600"
+                                        class="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-600 dark:border-gray-600 dark:bg-gray-700 dark:text-teal-400"
                                     >
                                         <span
                                             class="h-2 w-2 rounded-full bg-teal-400"
@@ -163,7 +165,7 @@ const formatDate = (dateString) => {
                                     </span>
                                     <span
                                         v-if="client.category"
-                                        class="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700"
+                                        class="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 dark:border-blue-700 dark:bg-blue-900 dark:text-blue-300"
                                     >
                                         {{ client.category.name }}
                                     </span>
@@ -178,16 +180,16 @@ const formatDate = (dateString) => {
                             <!-- LinkedIn Profile -->
                             <div class="space-y-2">
                                 <label
-                                    class="text-sm font-semibold tracking-wide text-teal-500 uppercase"
+                                    class="text-sm font-semibold tracking-wide text-teal-500 uppercase dark:text-gray-400"
                                 >
                                     LinkedIn Profile
                                 </label>
                                 <button
                                     @click="openLinkedIn"
-                                    class="flex w-full items-center gap-3 rounded-lg border border-teal-200 bg-teal-50 p-4 text-left transition-all hover:border-blue-400 hover:bg-blue-50 hover:shadow-md"
+                                    class="flex w-full items-center gap-3 rounded-lg border border-teal-200 bg-teal-50 p-4 text-left transition-all hover:border-blue-400 hover:bg-blue-50 hover:shadow-md dark:border-gray-700 dark:bg-gray-700 dark:hover:border-blue-600 dark:hover:bg-gray-600"
                                 >
                                     <svg
-                                        class="h-6 w-6 text-blue-600"
+                                        class="h-6 w-6 text-blue-600 dark:text-blue-400"
                                         fill="currentColor"
                                         viewBox="0 0 24 24"
                                     >
@@ -197,18 +199,18 @@ const formatDate = (dateString) => {
                                     </svg>
                                     <div class="flex-1 overflow-hidden">
                                         <div
-                                            class="text-sm font-medium text-teal-900"
+                                            class="text-sm font-medium text-teal-900 dark:text-gray-100"
                                         >
                                             View LinkedIn Profile
                                         </div>
                                         <div
-                                            class="truncate text-xs text-teal-500"
+                                            class="truncate text-xs text-teal-500 dark:text-gray-400"
                                         >
                                             {{ client.linkedin_url }}
                                         </div>
                                     </div>
                                     <svg
-                                        class="h-5 w-5 text-teal-400"
+                                        class="h-5 w-5 text-teal-400 dark:text-gray-500"
                                         fill="none"
                                         stroke="currentColor"
                                         viewBox="0 0 24 24"
@@ -226,15 +228,15 @@ const formatDate = (dateString) => {
                             <!-- Next Follow Up -->
                             <div class="space-y-2">
                                 <label
-                                    class="text-sm font-semibold tracking-wide text-teal-500 uppercase"
+                                    class="text-sm font-semibold tracking-wide text-teal-500 uppercase dark:text-gray-400"
                                 >
                                     Next Follow Up
                                 </label>
                                 <div
-                                    class="flex items-center gap-3 rounded-lg border border-teal-200 bg-teal-50 p-4"
+                                    class="flex items-center gap-3 rounded-lg border border-teal-200 bg-teal-50 p-4 dark:border-gray-700 dark:bg-gray-700"
                                 >
                                     <svg
-                                        class="h-6 w-6 text-teal-600"
+                                        class="h-6 w-6 text-teal-600 dark:text-gray-400"
                                         fill="none"
                                         stroke="currentColor"
                                         viewBox="0 0 24 24"
@@ -247,7 +249,7 @@ const formatDate = (dateString) => {
                                         />
                                     </svg>
                                     <span
-                                        class="text-sm font-medium text-teal-900"
+                                        class="text-sm font-medium text-teal-900 dark:text-gray-100"
                                     >
                                         {{
                                             formatDate(client.next_follow_up) ||
@@ -260,15 +262,15 @@ const formatDate = (dateString) => {
                             <!-- Last Visited -->
                             <div class="space-y-2">
                                 <label
-                                    class="text-sm font-semibold tracking-wide text-teal-500 uppercase"
+                                    class="text-sm font-semibold tracking-wide text-teal-500 uppercase dark:text-gray-400"
                                 >
                                     Last Visited
                                 </label>
                                 <div
-                                    class="flex items-center gap-3 rounded-lg border border-teal-200 bg-teal-50 p-4"
+                                    class="flex items-center gap-3 rounded-lg border border-teal-200 bg-teal-50 p-4 dark:border-gray-700 dark:bg-gray-700"
                                 >
                                     <svg
-                                        class="h-6 w-6 text-teal-600"
+                                        class="h-6 w-6 text-teal-600 dark:text-gray-400"
                                         fill="none"
                                         stroke="currentColor"
                                         viewBox="0 0 24 24"
@@ -281,7 +283,7 @@ const formatDate = (dateString) => {
                                         />
                                     </svg>
                                     <span
-                                        class="text-sm font-medium text-teal-900"
+                                        class="text-sm font-medium text-teal-900 dark:text-gray-100"
                                     >
                                         {{
                                             formatDate(
@@ -295,15 +297,15 @@ const formatDate = (dateString) => {
                             <!-- Created At -->
                             <div class="space-y-2">
                                 <label
-                                    class="text-sm font-semibold tracking-wide text-teal-500 uppercase"
+                                    class="text-sm font-semibold tracking-wide text-teal-500 uppercase dark:text-gray-400"
                                 >
                                     Added On
                                 </label>
                                 <div
-                                    class="flex items-center gap-3 rounded-lg border border-teal-200 bg-teal-50 p-4"
+                                    class="flex items-center gap-3 rounded-lg border border-teal-200 bg-teal-50 p-4 dark:border-gray-700 dark:bg-gray-700"
                                 >
                                     <svg
-                                        class="h-6 w-6 text-teal-600"
+                                        class="h-6 w-6 text-teal-600 dark:text-gray-400"
                                         fill="none"
                                         stroke="currentColor"
                                         viewBox="0 0 24 24"
@@ -316,7 +318,7 @@ const formatDate = (dateString) => {
                                         />
                                     </svg>
                                     <span
-                                        class="text-sm font-medium text-teal-900"
+                                        class="text-sm font-medium text-teal-900 dark:text-gray-100"
                                     >
                                         {{ formatDate(client.created_at) }}
                                     </span>
@@ -327,15 +329,15 @@ const formatDate = (dateString) => {
                         <!-- Notes Section -->
                         <div v-if="client.notes" class="mt-6 space-y-2">
                             <label
-                                class="text-sm font-semibold tracking-wide text-teal-500 uppercase"
+                                class="text-sm font-semibold tracking-wide text-teal-500 uppercase dark:text-gray-400"
                             >
                                 Notes
                             </label>
                             <div
-                                class="rounded-lg border border-teal-200 bg-teal-50 p-4"
+                                class="rounded-lg border border-teal-200 bg-teal-50 p-4 dark:border-gray-700 dark:bg-gray-700"
                             >
                                 <p
-                                    class="text-sm leading-relaxed whitespace-pre-wrap text-teal-700"
+                                    class="text-sm leading-relaxed whitespace-pre-wrap text-teal-700 dark:text-gray-300"
                                 >
                                     {{ client.notes }}
                                 </p>

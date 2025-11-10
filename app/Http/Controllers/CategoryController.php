@@ -13,12 +13,16 @@ class CategoryController extends Controller
 {
     public function index()
     {
-        $categories = Category::withCount('clients')->get();
-        $clients = Client::with('category')->get();
+        $categories = Category::withCount([
+            'clients' => function ($query) {
+                $query->where('user_id', auth()->id());
+            }
+        ])->where('user_id', auth()->id())->get();
+        $clients = Client::with('category')->where('user_id', auth()->id())->get();
 
         return Inertia::render('Categories/Index', [
             'categories' => $categories,
-            'clients' => $clients
+            'clients' => $clients,
         ]);
     }
 
@@ -30,7 +34,11 @@ class CategoryController extends Controller
     public function show(Category $category)
     {
         // Load all clients for this category
-        $category->load('clients');
+        $category->load([
+            'clients' => function ($query) {
+                $query->where('user_id', auth()->id());
+            }
+        ]);
 
         return Inertia::render('Categories/Show', [
             'category' => $category,

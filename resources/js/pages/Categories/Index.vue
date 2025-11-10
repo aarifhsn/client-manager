@@ -10,6 +10,7 @@ import 'vue-sonner/style.css';
 const props = defineProps({
     categories: Array,
     clients: Array,
+    category_client_count: Number,
 });
 
 const deleteCategory = (categoryId) => {
@@ -25,14 +26,18 @@ const deleteCategory = (categoryId) => {
 <template>
     <Head title="Categories" />
     <AppLayout>
-        <div class="min-h-screen bg-gray-50 p-6">
+        <div class="min-h-screen bg-gray-50 p-6 dark:bg-gray-900">
             <Toaster position="top-right" />
 
             <!-- Header -->
             <div class="mb-6 flex items-center justify-between">
                 <div>
-                    <h1 class="text-3xl font-bold text-gray-900">Categories</h1>
-                    <p class="mt-1 text-sm text-gray-600">
+                    <h1
+                        class="text-3xl font-bold text-gray-900 dark:text-gray-100"
+                    >
+                        Categories
+                    </h1>
+                    <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
                         Organize your clients with custom categories
                     </p>
                 </div>
@@ -64,7 +69,7 @@ const deleteCategory = (categoryId) => {
                 <div
                     v-for="category in props.categories"
                     :key="category.id"
-                    class="group relative overflow-hidden rounded-lg bg-white shadow-sm transition-all hover:shadow-md"
+                    class="group relative overflow-hidden rounded-lg bg-white shadow-sm transition-all hover:shadow-md dark:bg-gray-800"
                 >
                     <!-- Color Bar -->
                     <div
@@ -76,32 +81,26 @@ const deleteCategory = (categoryId) => {
                     <div class="p-5">
                         <div class="mb-4 flex items-start justify-between">
                             <div class="flex-1">
-                                <h3 class="text-lg font-semibold text-gray-900">
+                                <h3
+                                    class="text-lg font-semibold text-gray-900 dark:text-gray-100"
+                                >
                                     {{ category.name }}
                                 </h3>
                                 <div class="mt-2 flex items-center gap-2">
-                                    <div
-                                        class="h-6 w-6 rounded border border-gray-200 shadow-sm"
-                                        :style="{
-                                            backgroundColor: category.color,
-                                        }"
-                                    ></div>
-                                    <span
-                                        class="font-mono text-xs text-gray-500"
-                                    >
-                                        {{ category.color }}
-                                    </span>
+                                    {{ category.clients_count || 0 }} clients
                                 </div>
                             </div>
                         </div>
 
                         <!-- Actions -->
-                        <div class="flex gap-2 border-t border-gray-100 pt-4">
+                        <div
+                            class="flex gap-2 border-t border-gray-100 pt-4 dark:border-gray-700"
+                        >
                             <button
                                 @click="
                                     router.get(`/categories/${category.id}`)
                                 "
-                                class="flex flex-1 items-center justify-center gap-2 rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
+                                class="flex flex-1 items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
                                 title="View"
                             >
                                 <svg
@@ -179,7 +178,7 @@ const deleteCategory = (categoryId) => {
                 class="mt-12 text-center"
             >
                 <svg
-                    class="mx-auto h-12 w-12 text-gray-400"
+                    class="mx-auto h-12 w-12 text-gray-400 dark:text-gray-500"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -191,10 +190,12 @@ const deleteCategory = (categoryId) => {
                         d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"
                     />
                 </svg>
-                <h3 class="mt-2 text-sm font-medium text-gray-900">
+                <h3
+                    class="mt-2 text-sm font-medium text-gray-900 dark:text-gray-100"
+                >
                     No categories
                 </h3>
-                <p class="mt-1 text-sm text-gray-500">
+                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
                     Get started by creating a new category.
                 </p>
                 <div class="mt-6">

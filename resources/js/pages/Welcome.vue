@@ -1,4 +1,5 @@
 <script setup>
+import AppFooter from '@/components/AppFooter.vue';
 import { Head, Link, usePage } from '@inertiajs/vue3';
 import { UserRoundCog } from 'lucide-vue-next';
 
@@ -14,179 +15,188 @@ defineProps({
     <Head title="Welcome to LinkedIn Client Manager" />
 
     <div
-        class="min-h-screen bg-gradient-to-br from-gray-50 via-white to-teal-50"
+        class="min-h-screen bg-gradient-to-br from-gray-50 via-white to-teal-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-950"
     >
         <!-- Navigation -->
-        <nav class="border-b border-gray-200 bg-white/80 backdrop-blur-sm">
+        <nav
+            class="border-b border-gray-200 bg-white/80 backdrop-blur-sm dark:border-gray-700 dark:bg-gray-800/80"
+        >
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div class="flex h-16 items-center justify-between">
                     <!-- Logo -->
                     <div class="flex items-center gap-3">
-                        <div
-                            class="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-teal-500 to-teal-600 shadow-lg"
-                        >
-                            <svg
-                                viewBox="0 0 200 200"
-                                xmlns="http://www.w3.org/2000/svg"
+                        <Link href="/"
+                            ><div
+                                class="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-teal-500 to-teal-600 shadow-lg"
                             >
-                                <!-- Background Gradient -->
-                                <defs>
-                                    <linearGradient
-                                        id="bgGradient"
-                                        x1="0%"
-                                        y1="0%"
-                                        x2="100%"
-                                        y2="100%"
-                                    >
-                                        <stop
-                                            offset="0%"
-                                            style="
-                                                stop-color: #14b8a6;
-                                                stop-opacity: 1;
-                                            "
-                                        />
-                                        <stop
-                                            offset="100%"
-                                            style="
-                                                stop-color: #0891b2;
-                                                stop-opacity: 1;
-                                            "
-                                        />
-                                    </linearGradient>
+                                <svg
+                                    viewBox="0 0 200 200"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                >
+                                    <!-- Background Gradient -->
+                                    <defs>
+                                        <linearGradient
+                                            id="bgGradient"
+                                            x1="0%"
+                                            y1="0%"
+                                            x2="100%"
+                                            y2="100%"
+                                        >
+                                            <stop
+                                                offset="0%"
+                                                style="
+                                                    stop-color: #14b8a6;
+                                                    stop-opacity: 1;
+                                                "
+                                            />
+                                            <stop
+                                                offset="100%"
+                                                style="
+                                                    stop-color: #0891b2;
+                                                    stop-opacity: 1;
+                                                "
+                                            />
+                                        </linearGradient>
 
-                                    <linearGradient
-                                        id="bookmarkGradient"
-                                        x1="0%"
-                                        y1="0%"
-                                        x2="0%"
-                                        y2="100%"
-                                    >
-                                        <stop
-                                            offset="0%"
-                                            style="
-                                                stop-color: #ffffff;
-                                                stop-opacity: 1;
-                                            "
-                                        />
-                                        <stop
-                                            offset="100%"
-                                            style="
-                                                stop-color: #e0f2fe;
-                                                stop-opacity: 1;
-                                            "
-                                        />
-                                    </linearGradient>
+                                        <linearGradient
+                                            id="bookmarkGradient"
+                                            x1="0%"
+                                            y1="0%"
+                                            x2="0%"
+                                            y2="100%"
+                                        >
+                                            <stop
+                                                offset="0%"
+                                                style="
+                                                    stop-color: #ffffff;
+                                                    stop-opacity: 1;
+                                                "
+                                            />
+                                            <stop
+                                                offset="100%"
+                                                style="
+                                                    stop-color: #e0f2fe;
+                                                    stop-opacity: 1;
+                                                "
+                                            />
+                                        </linearGradient>
 
-                                    <!-- Shadow -->
-                                    <filter
-                                        id="shadow"
-                                        x="-50%"
-                                        y="-50%"
-                                        width="200%"
-                                        height="200%"
-                                    >
-                                        <feDropShadow
-                                            dx="0"
-                                            dy="4"
-                                            stdDeviation="8"
-                                            flood-opacity="0.3"
-                                        />
-                                    </filter>
-                                </defs>
+                                        <!-- Shadow -->
+                                        <filter
+                                            id="shadow"
+                                            x="-50%"
+                                            y="-50%"
+                                            width="200%"
+                                            height="200%"
+                                        >
+                                            <feDropShadow
+                                                dx="0"
+                                                dy="4"
+                                                stdDeviation="8"
+                                                flood-opacity="0.3"
+                                            />
+                                        </filter>
+                                    </defs>
 
-                                <!-- Rounded Square Background -->
-                                <rect
-                                    x="10"
-                                    y="10"
-                                    width="180"
-                                    height="180"
-                                    rx="40"
-                                    fill="url(#bgGradient)"
-                                    filter="url(#shadow)"
-                                />
-
-                                <!-- LinkedIn "in" inspired element (stylized) -->
-                                <g transform="translate(100, 80)">
-                                    <!-- Left bar (i) -->
+                                    <!-- Rounded Square Background -->
                                     <rect
-                                        x="-45"
-                                        y="-15"
-                                        width="14"
-                                        height="14"
-                                        rx="7"
-                                        fill="#ffffff"
-                                        opacity="0.9"
-                                    />
-                                    <rect
-                                        x="-45"
-                                        y="5"
-                                        width="14"
-                                        height="40"
-                                        rx="3"
-                                        fill="#ffffff"
-                                        opacity="0.9"
-                                    />
-
-                                    <!-- Right shape (n) -->
-                                    <path
-                                        d="M -20 5 L -20 45 L -8 45 L -8 28 Q -8 18 2 18 Q 12 18 12 28 L 12 45 L 24 45 L 24 25 Q 24 5 2 5 Q -8 5 -12 12 L -12 5 Z"
-                                        fill="#ffffff"
-                                        opacity="0.9"
-                                    />
-                                </g>
-
-                                <!-- Bookmark Icon (bottom right) -->
-                                <g transform="translate(130, 120)">
-                                    <path
-                                        d="M 0 0 L 30 0 L 30 50 L 15 40 L 0 50 Z"
-                                        fill="url(#bookmarkGradient)"
-                                        stroke="#0891b2"
-                                        stroke-width="2.5"
+                                        x="10"
+                                        y="10"
+                                        width="180"
+                                        height="180"
+                                        rx="40"
+                                        fill="url(#bgGradient)"
                                         filter="url(#shadow)"
                                     />
 
-                                    <!-- Checkmark inside bookmark -->
-                                    <path
-                                        d="M 9 18 L 13 24 L 22 12"
-                                        fill="none"
-                                        stroke="#14b8a6"
-                                        stroke-width="3"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                    />
-                                </g>
+                                    <!-- LinkedIn "in" inspired element (stylized) -->
+                                    <g transform="translate(100, 80)">
+                                        <!-- Left bar (i) -->
+                                        <rect
+                                            x="-45"
+                                            y="-15"
+                                            width="14"
+                                            height="14"
+                                            rx="7"
+                                            fill="#ffffff"
+                                            opacity="0.9"
+                                        />
+                                        <rect
+                                            x="-45"
+                                            y="5"
+                                            width="14"
+                                            height="40"
+                                            rx="3"
+                                            fill="#ffffff"
+                                            opacity="0.9"
+                                        />
 
-                                <!-- Small accent dots for design -->
-                                <circle
-                                    cx="40"
-                                    cy="160"
-                                    r="4"
-                                    fill="#ffffff"
-                                    opacity="0.3"
-                                />
-                                <circle
-                                    cx="55"
-                                    cy="165"
-                                    r="3"
-                                    fill="#ffffff"
-                                    opacity="0.3"
-                                />
-                                <circle
-                                    cx="160"
-                                    cy="40"
-                                    r="5"
-                                    fill="#ffffff"
-                                    opacity="0.2"
-                                />
-                            </svg>
-                        </div>
+                                        <!-- Right shape (n) -->
+                                        <path
+                                            d="M -20 5 L -20 45 L -8 45 L -8 28 Q -8 18 2 18 Q 12 18 12 28 L 12 45 L 24 45 L 24 25 Q 24 5 2 5 Q -8 5 -12 12 L -12 5 Z"
+                                            fill="#ffffff"
+                                            opacity="0.9"
+                                        />
+                                    </g>
+
+                                    <!-- Bookmark Icon (bottom right) -->
+                                    <g transform="translate(130, 120)">
+                                        <path
+                                            d="M 0 0 L 30 0 L 30 50 L 15 40 L 0 50 Z"
+                                            fill="url(#bookmarkGradient)"
+                                            stroke="#0891b2"
+                                            stroke-width="2.5"
+                                            filter="url(#shadow)"
+                                        />
+
+                                        <!-- Checkmark inside bookmark -->
+                                        <path
+                                            d="M 9 18 L 13 24 L 22 12"
+                                            fill="none"
+                                            stroke="#14b8a6"
+                                            stroke-width="3"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        />
+                                    </g>
+
+                                    <!-- Small accent dots for design -->
+                                    <circle
+                                        cx="40"
+                                        cy="160"
+                                        r="4"
+                                        fill="#ffffff"
+                                        opacity="0.3"
+                                    />
+                                    <circle
+                                        cx="55"
+                                        cy="165"
+                                        r="3"
+                                        fill="#ffffff"
+                                        opacity="0.3"
+                                    />
+                                    <circle
+                                        cx="160"
+                                        cy="40"
+                                        r="5"
+                                        fill="#ffffff"
+                                        opacity="0.2"
+                                    />
+                                </svg></div
+                        ></Link>
                         <div>
-                            <h1 class="text-xl font-bold text-gray-900">
-                                Clientmate
-                            </h1>
-                            <p class="text-xs text-gray-600">
-                                Linkedin Client Manager
-                            </p>
+                            <Link href="/">
+                                <h1
+                                    class="text-xl font-bold text-gray-900 dark:text-gray-100"
+                                >
+                                    Clientmate
+                                </h1>
+                                <p
+                                    class="text-xs text-gray-600 dark:text-gray-400"
+                                >
+                                    Linkedin Client Manager
+                                </p>
+                            </Link>
                         </div>
                     </div>
 
@@ -197,7 +207,7 @@ defineProps({
                     >
                         <Link
                             href="/login"
-                            class="rounded-lg px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100"
+                            class="rounded-lg px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
                         >
                             Log in
                         </Link>
@@ -212,7 +222,7 @@ defineProps({
                     <div v-else class="flex items-center gap-3">
                         <Link
                             href="/dashboard"
-                            class="flex gap-2 rounded border border-teal-200 px-4 py-2 text-sm font-medium text-teal-900 lowercase transition-colors hover:bg-teal-700 hover:text-teal-200"
+                            class="flex gap-2 rounded border border-teal-200 bg-white px-4 py-2 text-sm font-medium text-teal-900 lowercase transition-colors hover:bg-teal-700 hover:text-teal-200 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 dark:hover:bg-teal-700"
                         >
                             {{ user.name }}
                             <UserRoundCog class="h-5 w-5" />
@@ -229,7 +239,7 @@ defineProps({
                     <!-- Left Content -->
                     <div class="flex flex-col justify-center">
                         <div
-                            class="mb-4 inline-flex items-center gap-2 rounded-full bg-teal-100 px-4 py-2 text-sm font-medium text-teal-700"
+                            class="mb-4 inline-flex items-center gap-2 rounded-full bg-teal-100 px-4 py-2 text-sm font-medium text-teal-700 dark:bg-teal-900 dark:text-teal-300"
                         >
                             <svg
                                 class="h-4 w-4"
@@ -248,7 +258,7 @@ defineProps({
                         </div>
 
                         <h1
-                            class="mb-6 text-4xl leading-tight font-extrabold text-gray-900 sm:text-5xl lg:text-6xl"
+                            class="mb-6 text-4xl leading-tight font-extrabold text-gray-900 sm:text-5xl lg:text-6xl dark:text-gray-100"
                         >
                             Manage Your
                             <span
@@ -259,7 +269,9 @@ defineProps({
                             in One Place
                         </h1>
 
-                        <p class="mb-8 text-lg leading-relaxed text-gray-600">
+                        <p
+                            class="mb-8 text-lg leading-relaxed text-gray-600 dark:text-gray-300"
+                        >
                             Stop losing track of your valuable LinkedIn
                             connections. Organize, categorize, and follow up
                             with your clients effortlessly. Transform your
@@ -332,7 +344,7 @@ defineProps({
                                 </svg>
                             </Link>
                             <button
-                                class="inline-flex items-center gap-2 rounded-lg border-2 border-gray-300 bg-white px-6 py-3 text-base font-semibold text-gray-700 transition-all hover:border-teal-600 hover:bg-gray-50"
+                                class="inline-flex items-center gap-2 rounded-lg border-2 border-gray-300 bg-white px-6 py-3 text-base font-semibold text-gray-700 transition-all hover:border-teal-600 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
                             >
                                 <svg
                                     class="h-5 w-5"
@@ -359,29 +371,41 @@ defineProps({
 
                         <!-- Stats -->
                         <div
-                            class="mt-12 grid grid-cols-3 gap-6 border-t border-gray-200 pt-8"
+                            class="mt-12 grid grid-cols-3 gap-6 border-t border-gray-200 pt-8 dark:border-gray-700"
                         >
                             <div>
-                                <p class="text-3xl font-bold text-gray-900">
+                                <p
+                                    class="text-3xl font-bold text-gray-900 dark:text-gray-100"
+                                >
                                     500+
                                 </p>
-                                <p class="text-sm text-gray-600">
+                                <p
+                                    class="text-sm text-gray-600 dark:text-gray-400"
+                                >
                                     Active Users
                                 </p>
                             </div>
                             <div>
-                                <p class="text-3xl font-bold text-gray-900">
+                                <p
+                                    class="text-3xl font-bold text-gray-900 dark:text-gray-100"
+                                >
                                     10K+
                                 </p>
-                                <p class="text-sm text-gray-600">
+                                <p
+                                    class="text-sm text-gray-600 dark:text-gray-400"
+                                >
                                     Clients Managed
                                 </p>
                             </div>
                             <div>
-                                <p class="text-3xl font-bold text-gray-900">
+                                <p
+                                    class="text-3xl font-bold text-gray-900 dark:text-gray-100"
+                                >
                                     98%
                                 </p>
-                                <p class="text-sm text-gray-600">
+                                <p
+                                    class="text-sm text-gray-600 dark:text-gray-400"
+                                >
                                     Satisfaction
                                 </p>
                             </div>
@@ -391,15 +415,15 @@ defineProps({
                     <!-- Right Content - Preview Image -->
                     <div class="relative">
                         <div
-                            class="relative rounded-2xl bg-gradient-to-br from-teal-100 to-blue-100 p-8 shadow-2xl"
+                            class="relative rounded-2xl bg-gradient-to-br from-teal-100 to-blue-100 p-8 shadow-2xl dark:from-teal-900 dark:to-blue-900"
                         >
                             <!-- Mock Browser Window -->
                             <div
-                                class="overflow-hidden rounded-lg bg-white shadow-xl"
+                                class="overflow-hidden rounded-lg bg-white shadow-xl dark:bg-gray-800"
                             >
                                 <!-- Browser Header -->
                                 <div
-                                    class="flex items-center gap-2 border-b border-gray-200 bg-gray-50 px-4 py-3"
+                                    class="flex items-center gap-2 border-b border-gray-200 bg-gray-50 px-4 py-3 dark:border-gray-700 dark:bg-gray-900"
                                 >
                                     <div class="flex gap-1.5">
                                         <div
@@ -413,19 +437,19 @@ defineProps({
                                         ></div>
                                     </div>
                                     <div
-                                        class="ml-4 flex-1 rounded bg-white px-3 py-1 text-xs text-gray-500"
+                                        class="ml-4 flex-1 rounded bg-white px-3 py-1 text-xs text-gray-500 dark:bg-gray-800 dark:text-gray-400"
                                     >
                                         clientmate.com
                                     </div>
                                 </div>
 
                                 <!-- Mock Dashboard -->
-                                <div class="bg-gray-50 p-6">
+                                <div class="bg-gray-50 p-6 dark:bg-gray-900">
                                     <div
                                         class="mb-4 flex items-center justify-between"
                                     >
                                         <div
-                                            class="h-6 w-40 rounded bg-gray-300"
+                                            class="h-6 w-40 rounded bg-gray-300 dark:bg-gray-700"
                                         ></div>
                                         <div
                                             class="h-8 w-32 rounded bg-teal-500"
@@ -435,7 +459,7 @@ defineProps({
                                     <!-- Mock Client Cards -->
                                     <div class="space-y-3">
                                         <div
-                                            class="rounded-lg bg-white p-4 shadow-sm"
+                                            class="rounded-lg bg-white p-4 shadow-sm dark:bg-gray-800"
                                         >
                                             <div
                                                 class="flex items-center gap-3"
@@ -445,19 +469,19 @@ defineProps({
                                                 ></div>
                                                 <div class="flex-1">
                                                     <div
-                                                        class="mb-2 h-4 w-32 rounded bg-gray-300"
+                                                        class="mb-2 h-4 w-32 rounded bg-gray-300 dark:bg-gray-700"
                                                     ></div>
                                                     <div
-                                                        class="h-3 w-24 rounded bg-gray-200"
+                                                        class="h-3 w-24 rounded bg-gray-200 dark:bg-gray-600"
                                                     ></div>
                                                 </div>
                                                 <div
-                                                    class="h-6 w-16 rounded-full bg-green-100"
+                                                    class="h-6 w-16 rounded-full bg-green-100 dark:bg-green-900"
                                                 ></div>
                                             </div>
                                         </div>
                                         <div
-                                            class="rounded-lg bg-white p-4 shadow-sm"
+                                            class="rounded-lg bg-white p-4 shadow-sm dark:bg-gray-800"
                                         >
                                             <div
                                                 class="flex items-center gap-3"
@@ -467,19 +491,19 @@ defineProps({
                                                 ></div>
                                                 <div class="flex-1">
                                                     <div
-                                                        class="mb-2 h-4 w-32 rounded bg-gray-300"
+                                                        class="mb-2 h-4 w-32 rounded bg-gray-300 dark:bg-gray-700"
                                                     ></div>
                                                     <div
-                                                        class="h-3 w-24 rounded bg-gray-200"
+                                                        class="h-3 w-24 rounded bg-gray-200 dark:bg-gray-600"
                                                     ></div>
                                                 </div>
                                                 <div
-                                                    class="h-6 w-16 rounded-full bg-yellow-100"
+                                                    class="h-6 w-16 rounded-full bg-yellow-100 dark:bg-yellow-900"
                                                 ></div>
                                             </div>
                                         </div>
                                         <div
-                                            class="rounded-lg bg-white p-4 shadow-sm"
+                                            class="rounded-lg bg-white p-4 shadow-sm dark:bg-gray-800"
                                         >
                                             <div
                                                 class="flex items-center gap-3"
@@ -489,14 +513,14 @@ defineProps({
                                                 ></div>
                                                 <div class="flex-1">
                                                     <div
-                                                        class="mb-2 h-4 w-32 rounded bg-gray-300"
+                                                        class="mb-2 h-4 w-32 rounded bg-gray-300 dark:bg-gray-700"
                                                     ></div>
                                                     <div
-                                                        class="h-3 w-24 rounded bg-gray-200"
+                                                        class="h-3 w-24 rounded bg-gray-200 dark:bg-gray-600"
                                                     ></div>
                                                 </div>
                                                 <div
-                                                    class="h-6 w-16 rounded-full bg-red-100"
+                                                    class="h-6 w-16 rounded-full bg-red-100 dark:bg-red-900"
                                                 ></div>
                                             </div>
                                         </div>
@@ -518,13 +542,15 @@ defineProps({
         </div>
 
         <!-- Features Section -->
-        <div class="bg-white py-16">
+        <div class="bg-white py-16 dark:bg-gray-800">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div class="text-center">
-                    <h2 class="text-3xl font-bold text-gray-900 sm:text-4xl">
+                    <h2
+                        class="text-3xl font-bold text-gray-900 sm:text-4xl dark:text-gray-100"
+                    >
                         Everything You Need to Manage Your Network
                     </h2>
-                    <p class="mt-4 text-lg text-gray-600">
+                    <p class="mt-4 text-lg text-gray-600 dark:text-gray-300">
                         Powerful features to help you stay organized and
                         connected
                     </p>
@@ -533,13 +559,13 @@ defineProps({
                 <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                     <!-- Feature 1 -->
                     <div
-                        class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-lg"
+                        class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-lg dark:border-gray-700 dark:bg-gray-800"
                     >
                         <div
-                            class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-teal-100"
+                            class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-teal-100 dark:bg-teal-900"
                         >
                             <svg
-                                class="h-6 w-6 text-teal-600"
+                                class="h-6 w-6 text-teal-600 dark:text-teal-400"
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
@@ -552,10 +578,12 @@ defineProps({
                                 />
                             </svg>
                         </div>
-                        <h3 class="mb-2 text-xl font-semibold text-gray-900">
+                        <h3
+                            class="mb-2 text-xl font-semibold text-gray-900 dark:text-gray-100"
+                        >
                             Quick Bookmarking
                         </h3>
-                        <p class="text-gray-600">
+                        <p class="text-gray-600 dark:text-gray-300">
                             Save LinkedIn profiles with a single click. No more
                             lost connections or forgotten follow-ups.
                         </p>
@@ -563,13 +591,13 @@ defineProps({
 
                     <!-- Feature 2 -->
                     <div
-                        class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-lg"
+                        class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-lg dark:border-gray-700 dark:bg-gray-800"
                     >
                         <div
-                            class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100"
+                            class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-900"
                         >
                             <svg
-                                class="h-6 w-6 text-blue-600"
+                                class="h-6 w-6 text-blue-600 dark:text-blue-400"
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
@@ -582,10 +610,12 @@ defineProps({
                                 />
                             </svg>
                         </div>
-                        <h3 class="mb-2 text-xl font-semibold text-gray-900">
+                        <h3
+                            class="mb-2 text-xl font-semibold text-gray-900 dark:text-gray-100"
+                        >
                             Smart Categories
                         </h3>
-                        <p class="text-gray-600">
+                        <p class="text-gray-600 dark:text-gray-300">
                             Organize clients by industry, project, or any custom
                             category. Find who you need instantly.
                         </p>
@@ -593,13 +623,13 @@ defineProps({
 
                     <!-- Feature 3 -->
                     <div
-                        class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-lg"
+                        class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-lg dark:border-gray-700 dark:bg-gray-800"
                     >
                         <div
-                            class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-purple-100"
+                            class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-purple-100 dark:bg-purple-900"
                         >
                             <svg
-                                class="h-6 w-6 text-purple-600"
+                                class="h-6 w-6 text-purple-600 dark:text-purple-400"
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
@@ -612,10 +642,12 @@ defineProps({
                                 />
                             </svg>
                         </div>
-                        <h3 class="mb-2 text-xl font-semibold text-gray-900">
+                        <h3
+                            class="mb-2 text-xl font-semibold text-gray-900 dark:text-gray-100"
+                        >
                             Priority Management
                         </h3>
-                        <p class="text-gray-600">
+                        <p class="text-gray-600 dark:text-gray-300">
                             Mark clients as high, medium, or low priority. Focus
                             on what matters most to your business.
                         </p>
@@ -623,13 +655,13 @@ defineProps({
 
                     <!-- Feature 4 -->
                     <div
-                        class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-lg"
+                        class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-lg dark:border-gray-700 dark:bg-gray-800"
                     >
                         <div
-                            class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-green-100"
+                            class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-green-100 dark:bg-green-900"
                         >
                             <svg
-                                class="h-6 w-6 text-green-600"
+                                class="h-6 w-6 text-green-600 dark:text-green-400"
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
@@ -642,10 +674,12 @@ defineProps({
                                 />
                             </svg>
                         </div>
-                        <h3 class="mb-2 text-xl font-semibold text-gray-900">
+                        <h3
+                            class="mb-2 text-xl font-semibold text-gray-900 dark:text-gray-100"
+                        >
                             Follow-up Reminders
                         </h3>
-                        <p class="text-gray-600">
+                        <p class="text-gray-600 dark:text-gray-300">
                             Schedule follow-ups and never miss an important
                             conversation. Stay engaged with your network.
                         </p>
@@ -653,13 +687,13 @@ defineProps({
 
                     <!-- Feature 5 -->
                     <div
-                        class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-lg"
+                        class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-lg dark:border-gray-700 dark:bg-gray-800"
                     >
                         <div
-                            class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-yellow-100"
+                            class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-yellow-100 dark:bg-yellow-900"
                         >
                             <svg
-                                class="h-6 w-6 text-yellow-600"
+                                class="h-6 w-6 text-yellow-600 dark:text-yellow-400"
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
@@ -672,10 +706,12 @@ defineProps({
                                 />
                             </svg>
                         </div>
-                        <h3 class="mb-2 text-xl font-semibold text-gray-900">
+                        <h3
+                            class="mb-2 text-xl font-semibold text-gray-900 dark:text-gray-100"
+                        >
                             Favorites System
                         </h3>
-                        <p class="text-gray-600">
+                        <p class="text-gray-600 dark:text-gray-300">
                             Star your most important clients for quick access.
                             Keep your VIPs at your fingertips.
                         </p>
@@ -683,13 +719,13 @@ defineProps({
 
                     <!-- Feature 6 -->
                     <div
-                        class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-lg"
+                        class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-lg dark:border-gray-700 dark:bg-gray-800"
                     >
                         <div
-                            class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-red-100"
+                            class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-red-100 dark:bg-red-900"
                         >
                             <svg
-                                class="h-6 w-6 text-red-600"
+                                class="h-6 w-6 text-red-600 dark:text-red-400"
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
@@ -702,10 +738,12 @@ defineProps({
                                 />
                             </svg>
                         </div>
-                        <h3 class="mb-2 text-xl font-semibold text-gray-900">
+                        <h3
+                            class="mb-2 text-xl font-semibold text-gray-900 dark:text-gray-100"
+                        >
                             Client Notes
                         </h3>
-                        <p class="text-gray-600">
+                        <p class="text-gray-600 dark:text-gray-300">
                             Add detailed notes about each client. Remember
                             important details for better relationships.
                         </p>
@@ -715,12 +753,14 @@ defineProps({
         </div>
 
         <!-- CTA Section -->
-        <div class="bg-gradient-to-r from-teal-600 to-blue-600 py-16">
+        <div
+            class="bg-gradient-to-r from-teal-600 to-blue-600 py-16 dark:from-teal-700 dark:to-blue-700"
+        >
             <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
                 <h2 class="mb-4 text-3xl font-bold text-white sm:text-4xl">
                     Ready to Transform Your LinkedIn Network?
                 </h2>
-                <p class="mb-8 text-lg text-teal-100">
+                <p class="mb-8 text-lg text-teal-100 dark:text-teal-200">
                     Join hundreds of professionals who are managing their
                     LinkedIn clients smarter, not harder.
                 </p>
@@ -728,7 +768,7 @@ defineProps({
                     <Link
                         v-if="canRegister"
                         href="/register"
-                        class="inline-flex items-center gap-2 rounded-lg bg-white px-8 py-3 text-base font-semibold text-teal-600 shadow-lg transition-all hover:bg-gray-50 hover:shadow-xl"
+                        class="inline-flex items-center gap-2 rounded-lg bg-white px-8 py-3 text-base font-semibold text-teal-600 shadow-lg transition-all hover:bg-gray-50 hover:shadow-xl dark:bg-gray-800 dark:text-teal-400 dark:hover:bg-gray-700"
                     >
                         Start Free Today
                         <svg
@@ -748,7 +788,7 @@ defineProps({
                     <Link
                         v-else
                         href="/login"
-                        class="inline-flex items-center gap-2 rounded-lg bg-white px-8 py-3 text-base font-semibold text-teal-600 shadow-lg transition-all hover:bg-gray-50 hover:shadow-xl"
+                        class="inline-flex items-center gap-2 rounded-lg bg-white px-8 py-3 text-base font-semibold text-teal-600 shadow-lg transition-all hover:bg-gray-50 hover:shadow-xl dark:bg-gray-800 dark:text-teal-400 dark:hover:bg-gray-700"
                     >
                         Sign In Now
                         <svg
@@ -766,7 +806,7 @@ defineProps({
                         </svg>
                     </Link>
                 </div>
-                <p class="mt-6 text-sm text-teal-100">
+                <p class="mt-6 text-sm text-teal-100 dark:text-teal-200">
                     No credit card required • Free forever • Get started in 60
                     seconds
                 </p>
@@ -774,18 +814,6 @@ defineProps({
         </div>
 
         <!-- Footer -->
-        <footer class="border-t border-gray-200 bg-white py-8">
-            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div class="text-center text-sm text-gray-600">
-                    <p>
-                        &copy; {{ new Date().getFullYear() }} arifhassan.com.
-                        All rights reserved.
-                    </p>
-                    <p class="mt-2">
-                        Made with ❤️ for professionals who value their network
-                    </p>
-                </div>
-            </div>
-        </footer>
+        <AppFooter />
     </div>
 </template>

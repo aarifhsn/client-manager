@@ -114,10 +114,12 @@ const toggleLastVisitedFilter = () => {
             <!-- Header -->
             <div class="mb-6 flex items-center justify-between">
                 <div>
-                    <h1 class="text-3xl font-bold text-teal-900">
+                    <h1
+                        class="text-3xl font-bold text-teal-900 dark:text-white"
+                    >
                         LinkedIn Clients
                     </h1>
-                    <p class="mt-1 text-sm text-teal-600">
+                    <p class="mt-1 text-sm text-teal-600 dark:text-gray-400">
                         Manage your LinkedIn client bookmarks
                     </p>
                 </div>

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import AppLogo from '@/components/AppLogo.vue';
-import AppLogoIcon from '@/components/AppLogoIcon.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -36,6 +35,7 @@ import type { BreadcrumbItem, NavItem } from '@/types';
 import { InertiaLinkProps, Link, usePage } from '@inertiajs/vue3';
 import { FilesIcon, LayoutGrid, Menu, Users } from 'lucide-vue-next';
 import { computed } from 'vue';
+import AppLogoIconNew from './AppLogoIconNew.vue';
 
 interface Props {
     breadcrumbs?: BreadcrumbItem[];
@@ -113,7 +113,7 @@ const rightNavItems: NavItem[] = [
                                 >Navigation Menu</SheetTitle
                             >
                             <SheetHeader class="flex justify-start text-left">
-                                <AppLogoIcon
+                                <AppLogoIconNew
                                     class="size-6 fill-current text-black dark:text-white"
                                 />
                             </SheetHeader>

@@ -13,7 +13,12 @@ defineProps<Props>();
 </script>
 
 <template>
-    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <svg
+        width="80"
+        height="80"
+        viewBox="0 0 200 200"
+        xmlns="http://www.w3.org/2000/svg"
+    >
         <!-- Background Gradient -->
         <defs>
             <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">

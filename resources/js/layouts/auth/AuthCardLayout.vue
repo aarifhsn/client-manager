@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import AppLogoIcon from '@/components/AppLogoIcon.vue';
+import AppLogoIconNew from '@/components/AppLogoIconNew.vue';
 import {
     Card,
     CardContent,
@@ -26,7 +26,7 @@ defineProps<{
                 class="flex items-center gap-2 self-center font-medium"
             >
                 <div class="flex h-9 w-9 items-center justify-center">
-                    <AppLogoIcon
+                    <AppLogoIconNew
                         class="size-9 fill-current text-black dark:text-white"
                     />
                 </div>

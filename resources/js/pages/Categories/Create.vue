@@ -39,12 +39,12 @@ const submitForm = () => {
 <template>
     <Head title="Create Category" />
     <AppLayout>
-        <div class="min-h-screen bg-gray-50 p-6">
+        <div class="min-h-screen bg-gray-50 p-6 dark:bg-gray-900">
             <!-- Header -->
             <div class="mb-6">
                 <button
                     @click="router.get('/categories')"
-                    class="mb-4 flex items-center gap-2 text-gray-600 transition-colors hover:text-gray-900"
+                    class="mb-4 flex items-center gap-2 text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
                 >
                     <svg
                         class="h-5 w-5"
@@ -61,22 +61,22 @@ const submitForm = () => {
                     </svg>
                     Back to Categories
                 </button>
-                <h1 class="text-3xl font-bold text-gray-900">
+                <h1 class="text-3xl font-bold text-gray-900 dark:text-gray-100">
                     Create Category
                 </h1>
-                <p class="mt-1 text-sm text-gray-600">
+                <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
                     Add a new category to organize your clients
                 </p>
             </div>
 
             <!-- Form -->
             <div class="mx-auto max-w-2xl">
-                <div class="rounded-lg bg-white p-6 shadow-sm">
+                <div class="rounded-lg bg-white p-6 shadow-sm dark:bg-gray-800">
                     <form @submit.prevent="submitForm" class="space-y-6">
                         <!-- Name -->
                         <div>
                             <label
-                                class="mb-2 block text-sm font-medium text-gray-700"
+                                class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
                             >
                                 Category Name
                                 <span class="text-red-500">*</span>
@@ -85,13 +85,13 @@ const submitForm = () => {
                                 type="text"
                                 v-model="form.name"
                                 placeholder="Enter category name"
-                                class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-teal-500 focus:ring-1 focus:ring-teal-500 focus:outline-none"
+                                class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-teal-500 focus:ring-1 focus:ring-teal-500 focus:outline-none dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 dark:placeholder:text-gray-500"
                                 required
                                 maxlength="255"
                             />
                             <p
                                 v-if="form.errors.name"
-                                class="mt-2 text-sm text-red-600"
+                                class="mt-2 text-sm text-red-600 dark:text-red-400"
                             >
                                 {{ form.errors.name }}
                             </p>
@@ -100,7 +100,7 @@ const submitForm = () => {
                         <!-- Color Picker -->
                         <div>
                             <label
-                                class="mb-2 block text-sm font-medium text-gray-700"
+                                class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
                             >
                                 Category Color
                                 <span class="text-red-500">*</span>
@@ -118,8 +118,8 @@ const submitForm = () => {
                                     class="group relative h-10 w-10 rounded-lg border-2 transition-all hover:scale-110"
                                     :class="
                                         form.color === preset.value
-                                            ? 'border-teal-600 ring-2 ring-teal-600 ring-offset-2'
-                                            : 'border-gray-200'
+                                            ? 'border-teal-600 ring-2 ring-teal-600 ring-offset-2 dark:ring-offset-gray-800'
+                                            : 'border-gray-200 dark:border-gray-600'
                                     "
                                     :style="{ backgroundColor: preset.value }"
                                     :title="preset.name"
@@ -143,22 +143,22 @@ const submitForm = () => {
 
                             <!-- Custom Color Input -->
                             <div
-                                class="flex items-center gap-3 rounded-lg border border-gray-300 p-3"
+                                class="flex items-center gap-3 rounded-lg border border-gray-300 bg-white p-3 dark:border-gray-600 dark:bg-gray-700"
                             >
                                 <div class="flex items-center gap-3">
                                     <input
                                         type="color"
                                         v-model="form.color"
-                                        class="h-10 w-20 cursor-pointer rounded border border-gray-300"
+                                        class="h-10 w-20 cursor-pointer rounded border border-gray-300 dark:border-gray-600"
                                     />
                                     <div>
                                         <p
-                                            class="text-sm font-medium text-gray-700"
+                                            class="text-sm font-medium text-gray-700 dark:text-gray-300"
                                         >
                                             Custom Color
                                         </p>
                                         <p
-                                            class="font-mono text-xs text-gray-500"
+                                            class="font-mono text-xs text-gray-500 dark:text-gray-400"
                                         >
                                             {{ form.color }}
                                         </p>
@@ -168,7 +168,7 @@ const submitForm = () => {
 
                             <p
                                 v-if="form.errors.color"
-                                class="mt-2 text-sm text-red-600"
+                                class="mt-2 text-sm text-red-600 dark:text-red-400"
                             >
                                 {{ form.errors.color }}
                             </p>
@@ -176,13 +176,15 @@ const submitForm = () => {
 
                         <!-- Preview -->
                         <div
-                            class="rounded-lg border border-gray-200 bg-gray-50 p-4"
+                            class="rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-900"
                         >
-                            <p class="mb-3 text-sm font-medium text-gray-700">
+                            <p
+                                class="mb-3 text-sm font-medium text-gray-700 dark:text-gray-300"
+                            >
                                 Preview
                             </p>
                             <div
-                                class="overflow-hidden rounded-lg bg-white shadow-sm"
+                                class="overflow-hidden rounded-lg bg-white shadow-sm dark:bg-gray-800"
                             >
                                 <div
                                     class="h-2 w-full"
@@ -191,13 +193,13 @@ const submitForm = () => {
                                 <div class="p-4">
                                     <div class="flex items-center gap-2">
                                         <div
-                                            class="h-6 w-6 rounded border border-gray-200"
+                                            class="h-6 w-6 rounded border border-gray-200 dark:border-gray-600"
                                             :style="{
                                                 backgroundColor: form.color,
                                             }"
                                         ></div>
                                         <span
-                                            class="text-sm font-semibold text-gray-900"
+                                            class="text-sm font-semibold text-gray-900 dark:text-gray-100"
                                         >
                                             {{ form.name || 'Category Name' }}
                                         </span>
@@ -222,7 +224,7 @@ const submitForm = () => {
                             <button
                                 type="button"
                                 @click="router.get('/categories')"
-                                class="rounded-lg border border-gray-300 px-6 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
+                                class="rounded-lg border border-gray-300 bg-white px-6 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
                             >
                                 Cancel
                             </button>

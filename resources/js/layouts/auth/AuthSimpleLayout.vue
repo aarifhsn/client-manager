@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import AppLogoIcon from '@/components/AppLogoIcon.vue';
+import AppLogoIconNew from '@/components/AppLogoIconNew.vue';
 import { home } from '@/routes';
 import { Link } from '@inertiajs/vue3';
 
@@ -23,7 +23,7 @@ defineProps<{
                         <div
                             class="mb-1 flex h-9 w-9 items-center justify-center rounded-md"
                         >
-                            <AppLogoIcon
+                            <AppLogoIconNew
                                 class="size-9 fill-current text-[var(--foreground)] dark:text-white"
                             />
                         </div>

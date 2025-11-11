@@ -12,7 +12,7 @@
                     <a
                         href="https://arifhassan.com/"
                         target="_blank"
-                        class="font-semibold tracking-wide text-teal-100 hover:text-teal-700"
+                        class="font-semibold tracking-wide text-teal-700 hover:text-teal-700 dark:text-teal-100"
                         >Arifhassan</a
                     >. All rights reserved.
                 </p>
